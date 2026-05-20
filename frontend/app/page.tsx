@@ -23,20 +23,6 @@ export default function Home() {
           Mint conviction NFTs on World Cup 2026 outcomes. Trade sentiment live.
           Winners split the pool.
         </p>
-        <div className="flex items-center justify-center gap-6 mt-6 text-xs font-mono text-white/30">
-          <span className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-pitch" />
-            POWERED BY X LAYER
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-pitch" />
-            2.5% PROTOCOL FEE
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-pitch" />
-            0.001 OKB MIN STAKE
-          </span>
-        </div>
       </div>
 
       <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-2">
@@ -99,6 +85,21 @@ export default function Home() {
             ))}
           </div>
         </div>
+      </div>
+
+      <div className="flex items-center justify-center gap-6 mt-16 mb-8 text-xs font-mono text-white/30">
+        <span className="flex items-center gap-1.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-pitch" />
+          POWERED BY X LAYER
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-pitch" />
+          2.5% PROTOCOL FEE
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-pitch" />
+          0.001 OKB MIN STAKE
+        </span>
       </div>
     </div>
   );
