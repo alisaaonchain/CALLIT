@@ -2,7 +2,7 @@ import json
 import os
 from apscheduler.schedulers.blocking import BlockingScheduler
 from dotenv import load_dotenv
-import anthropic
+import requests
 
 from monitor import init_db, get_stats, poll_events, RPC_URL, MARKET_ADDRESS
 from twitter import post_tweet
@@ -27,22 +27,36 @@ def poll_job():
 
 
 def generate_tweet(stats: dict) -> str | None:
-    api_key = os.getenv("ANTHROPIC_API_KEY")
+    api_key = os.getenv("OPENROUTER_API_KEY")
     if not api_key:
-        print("[agent] No ANTHROPIC_API_KEY set")
+        print("[agent] No OPENROUTER_API_KEY set")
         return None
 
-    client = anthropic.Anthropic(api_key=api_key)
+    model = os.getenv("OPENROUTER_MODEL", "anthropic/claude-sonnet-4")
     stats_json = json.dumps(stats, indent=2)
 
-    response = client.messages.create(
-        model="claude-sonnet-4-6",
-        max_tokens=300,
-        system=SYSTEM_PROMPT.format(stats_json=stats_json),
-        messages=[{"role": "user", "content": USER_PROMPT.format(stats_json=stats_json)}],
+    response = requests.post(
+        "https://openrouter.ai/api/v1/chat/completions",
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+        },
+        json={
+            "model": model,
+            "max_tokens": 300,
+            "messages": [
+                {"role": "system", "content": SYSTEM_PROMPT.format(stats_json=stats_json)},
+                {"role": "user", "content": USER_PROMPT.format(stats_json=stats_json)},
+            ],
+        },
     )
 
-    tweet = response.content[0].text.strip()
+    if response.status_code != 200:
+        print(f"[agent] OpenRouter error {response.status_code}: {response.text[:200]}")
+        return None
+
+    data = response.json()
+    tweet = data["choices"][0]["message"]["content"].strip()
     if len(tweet) > 280:
         tweet = tweet[:277] + "..."
     return tweet

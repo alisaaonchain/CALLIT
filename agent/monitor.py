@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-RPC_URL = os.getenv("XLAYER_RPC_URL", "https://rpc.xlayer.tech")
+RPC_URL = os.getenv("XLAYER_RPC_URL", "https://testrpc.xlayer.tech/terigon")
 MARKET_ADDRESS = os.getenv("CALLIT_MARKET_ADDRESS", "")
 POLL_INTERVAL = int(os.getenv("POLL_INTERVAL_SECONDS", "60"))
 
