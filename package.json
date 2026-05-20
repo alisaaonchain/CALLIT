@@ -1,0 +1,14 @@
+{
+  "name": "callit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "World Cup Conviction NFT Market on X Layer",
+  "scripts": {
+    "contracts:compile": "cd contracts && npx hardhat compile",
+    "contracts:test": "cd contracts && npx hardhat test",
+    "contracts:deploy:testnet": "cd contracts && npx hardhat run scripts/deploy.ts --network xlayerTestnet",
+    "contracts:deploy:mainnet": "cd contracts && npx hardhat run scripts/deploy.ts --network xlayer",
+    "frontend:dev": "cd frontend && npm run dev",
+    "frontend:build": "cd frontend && npm run build"
+  }
+}

@@ -1,0 +1,5 @@
+web3==6.19.0
+tweepy==4.14.0
+APScheduler==3.10.4
+anthropic==0.28.0
+python-dotenv==1.0.1
