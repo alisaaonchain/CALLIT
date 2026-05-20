@@ -70,7 +70,7 @@ payout = (yourStake / winningOutcomeTotal) * totalPool * 0.975
 
 ## Live Demo
 
-Coming soon — deploying to Vercel.
+**https://frontend-seven-rho-23.vercel.app**
 
 ## Getting Started
 
