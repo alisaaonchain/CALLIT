@@ -117,10 +117,10 @@ export function MintModal({
           </div>
 
           {error && (
-            <div className="text-red-400 text-xs font-mono p-3 bg-red-400/10 rounded-lg">
+            <div className="text-red-400 text-xs font-mono p-3 bg-red-400/10 rounded-lg break-all">
               {error.message.includes("User rejected")
                 ? "Transaction rejected"
-                : "Transaction failed. Check your balance and network."}
+                : error.message.slice(0, 300)}
             </div>
           )}
 
