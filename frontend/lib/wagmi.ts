@@ -20,7 +20,7 @@ export const xlayerTestnet = defineChain({
   name: "X Layer Testnet",
   nativeCurrency: { name: "OKB", symbol: "OKB", decimals: 18 },
   rpcUrls: {
-    default: { http: ["https://testrpc.xlayer.tech"] },
+    default: { http: ["https://testrpc.xlayer.tech/terigon"] },
   },
   blockExplorers: {
     default: {

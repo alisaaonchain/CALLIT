@@ -22,7 +22,7 @@ const config: HardhatUserConfig = {
       accounts: [DEPLOYER_KEY],
     },
     xlayerTestnet: {
-      url: "https://testrpc.xlayer.tech",
+      url: "https://testrpc.xlayer.tech/terigon",
       chainId: 1952,
       accounts: [DEPLOYER_KEY],
     },
