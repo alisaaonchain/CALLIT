@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import { useState, useEffect } from "react";
 import { getMatchById } from "@/lib/matches";
 import { MintModal } from "@/components/MintModal";
+import { NFTGallery } from "@/components/NFTGallery";
 import { useMatchData } from "@/hooks/useMatchData";
 import Link from "next/link";
 
@@ -53,9 +54,11 @@ export default function MatchPage() {
 
   const contractMatchId = match?.contractMatchId ?? 0;
   const {
+    raw,
     pcts,
     totalPoolFormatted,
     outcomeTotalsFormatted,
+    state,
     stateLabel,
     isLoading,
   } = useMatchData(contractMatchId);
@@ -192,12 +195,13 @@ export default function MatchPage() {
           </div>
         </div>
 
-        <div className="glass rounded-xl p-5">
-          <h3 className="text-lg font-bold font-condensed tracking-wide mb-4">YOUR NFTS</h3>
-          <p className="text-white/30 font-mono text-sm text-center py-4">
-            Connect wallet to view your NFTs
-          </p>
-        </div>
+        <NFTGallery
+          contractMatchId={match.contractMatchId}
+          matchState={state}
+          winningOutcome={raw?.winningOutcome ?? 255}
+          homeTeam={match.homeTeam}
+          awayTeam={match.awayTeam}
+        />
       </div>
     </div>
   );
