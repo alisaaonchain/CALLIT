@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useWriteContract, useWaitForTransactionReceipt, useAccount } from "wagmi";
+import { useWriteContract, useWaitForTransactionReceipt, useAccount, useSwitchChain } from "wagmi";
 import { parseEther } from "viem";
 import { CALLIT_MARKET_ADDRESS, CALLIT_MARKET_ABI } from "@/lib/contracts";
 import { xlayerTestnet } from "@/lib/wagmi";
@@ -23,7 +23,8 @@ export function MintModal({
 }: MintModalProps) {
   const [outcome, setOutcome] = useState<number>(0);
   const [amount, setAmount] = useState("0.01");
-  const { isConnected } = useAccount();
+  const { isConnected, chainId } = useAccount();
+  const { switchChainAsync } = useSwitchChain();
 
   const { data: hash, writeContract, isPending, error } = useWriteContract();
 
@@ -37,16 +38,22 @@ export function MintModal({
     `${awayTeam} Win`,
   ];
 
-  const handleMint = () => {
+  const handleMint = async () => {
     if (!isConnected) return;
-    writeContract({
-      address: CALLIT_MARKET_ADDRESS,
-      abi: CALLIT_MARKET_ABI,
-      functionName: "mint",
-      args: [BigInt(matchId), outcome],
-      value: parseEther(amount),
-      chainId: xlayerTestnet.id,
-    });
+    try {
+      if (chainId !== xlayerTestnet.id) {
+        await switchChainAsync({ chainId: xlayerTestnet.id });
+      }
+      writeContract({
+        address: CALLIT_MARKET_ADDRESS,
+        abi: CALLIT_MARKET_ABI,
+        functionName: "mint",
+        args: [BigInt(matchId), outcome],
+        value: parseEther(amount),
+      });
+    } catch (e) {
+      console.error("Mint error:", e);
+    }
   };
 
   if (!isOpen) return null;
