@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { getMatchById } from "@/lib/matches";
 import { MintModal } from "@/components/MintModal";
 import { NFTGallery } from "@/components/NFTGallery";
+import { Orderbook } from "@/components/Orderbook";
 import { useMatchData } from "@/hooks/useMatchData";
 import Link from "next/link";
 
@@ -184,16 +185,12 @@ export default function MatchPage() {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="glass rounded-xl p-5">
-          <h3 className="text-lg font-bold font-condensed tracking-wide mb-4 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-pitch animate-pulse" />
-            ORDERBOOK
-          </h3>
-          <div className="text-center py-8">
-            <p className="text-white/30 font-mono text-sm">No active listings yet</p>
-            <p className="text-white/20 font-mono text-xs mt-1">Mint an NFT and list it to start trading</p>
-          </div>
-        </div>
+        <Orderbook
+          contractMatchId={match.contractMatchId}
+          homeTeam={match.homeTeam}
+          awayTeam={match.awayTeam}
+          matchState={state}
+        />
 
         <NFTGallery
           contractMatchId={match.contractMatchId}
