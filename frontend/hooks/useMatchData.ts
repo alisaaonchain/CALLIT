@@ -3,6 +3,7 @@
 import { useReadContract } from "wagmi";
 import { formatEther } from "viem";
 import { CALLIT_MARKET_ADDRESS, CALLIT_MARKET_ABI } from "@/lib/contracts";
+import { xlayerTestnet } from "@/lib/wagmi";
 
 export interface OnChainMatchData {
   state: number;
@@ -19,6 +20,7 @@ export function useMatchData(contractMatchId: number) {
     abi: CALLIT_MARKET_ABI,
     functionName: "getMatch",
     args: [BigInt(contractMatchId)],
+    chainId: xlayerTestnet.id,
     query: {
       refetchInterval: 15_000, // poll every 15s for live data
     },

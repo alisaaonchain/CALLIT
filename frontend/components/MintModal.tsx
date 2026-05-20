@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useWriteContract, useWaitForTransactionReceipt, useAccount } from "wagmi";
 import { parseEther } from "viem";
 import { CALLIT_MARKET_ADDRESS, CALLIT_MARKET_ABI } from "@/lib/contracts";
+import { xlayerTestnet } from "@/lib/wagmi";
 
 interface MintModalProps {
   matchId: number;
@@ -44,6 +45,7 @@ export function MintModal({
       functionName: "mint",
       args: [BigInt(matchId), outcome],
       value: parseEther(amount),
+      chainId: xlayerTestnet.id,
     });
   };
 
