@@ -22,8 +22,13 @@ def poll_job():
         events = poll_events(w3, conn)
         if events:
             print(f"[poll] {len(events)} new events ingested")
+        else:
+            current = w3.eth.block_number
+            print(f"[poll] No new events (block {current})")
     except Exception as e:
         print(f"[poll] Error: {e}")
+        import traceback
+        traceback.print_exc()
 
 
 def generate_tweet(stats: dict) -> str | None:
@@ -100,7 +105,14 @@ def main():
     scheduler.add_job(poll_job, "interval", minutes=1, id="poll")
     scheduler.add_job(tweet_job, "interval", minutes=30, id="tweet")
 
+    # Run poll immediately to catch up on recent blocks
+    print("[agent] Initial poll to catch up...")
     poll_job()
+
+    # Also run tweet check right away
+    print("[agent] Initial tweet check...")
+    tweet_job()
+
     print("[agent] Starting scheduler...")
     scheduler.start()
 
