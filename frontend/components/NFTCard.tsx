@@ -5,6 +5,7 @@ import { useAccount, useWriteContract, useWaitForTransactionReceipt, useSwitchCh
 import { formatEther, parseEther } from "viem";
 import { CALLIT_NFT_ADDRESS, CALLIT_NFT_ABI, CALLIT_MARKET_ADDRESS, CALLIT_MARKET_ABI } from "@/lib/contracts";
 import { xlayerTestnet } from "@/lib/wagmi";
+import { PredictionCard } from "./PredictionCard";
 
 const OUTCOME_COLORS = ["text-pitch", "text-white/60", "text-red-400"];
 
@@ -179,6 +180,17 @@ export function NFTCard({
           </svg>
           SHARE
         </a>
+
+        {/* Download card */}
+        <PredictionCard
+          tokenId={tokenId}
+          outcome={outcome}
+          stakeAmount={stakeAmount}
+          homeTeam={homeTeam}
+          awayTeam={awayTeam}
+          matchGroup={matchGroup}
+          contractMatchId={contractMatchId}
+        />
 
         {/* Claim for winners */}
         {isWinner && !claimed && (
