@@ -60,12 +60,26 @@ export default function RootLayout({
                   X LAYER
                 </span>
               </Link>
-              <div className="flex items-center gap-3 sm:gap-6">
+              <div className="flex items-center gap-2 sm:gap-5">
                 <Link
                   href="/"
                   className="text-xs sm:text-sm text-white/60 hover:text-white transition-colors font-condensed tracking-wide"
                 >
                   MATCHES
+                </Link>
+                <Link
+                  href="/marketplace"
+                  className="text-xs sm:text-sm text-white/60 hover:text-white transition-colors font-condensed tracking-wide"
+                >
+                  <span className="sm:hidden">MARKET</span>
+                  <span className="hidden sm:inline">MARKETPLACE</span>
+                </Link>
+                <Link
+                  href="/predictions"
+                  className="text-xs sm:text-sm text-white/60 hover:text-white transition-colors font-condensed tracking-wide"
+                >
+                  <span className="sm:hidden">MINE</span>
+                  <span className="hidden sm:inline">MY CALLS</span>
                 </Link>
                 <Link
                   href="/leaderboard"
