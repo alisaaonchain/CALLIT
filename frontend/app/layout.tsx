@@ -55,9 +55,10 @@ export default function RootLayout({
                 </Link>
                 <Link
                   href="/leaderboard"
-                  className="text-xs sm:text-sm text-white/60 hover:text-white transition-colors font-condensed tracking-wide hidden sm:block"
+                  className="text-xs sm:text-sm text-white/60 hover:text-white transition-colors font-condensed tracking-wide"
                 >
-                  LEADERBOARD
+                  <span className="sm:hidden">BOARD</span>
+                  <span className="hidden sm:inline">LEADERBOARD</span>
                 </Link>
                 <WalletButton />
               </div>

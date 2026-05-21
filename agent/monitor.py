@@ -153,6 +153,24 @@ def poll_events(w3, conn):
     return new_events
 
 
+MATCH_NAMES = {
+    0: "Mexico vs Colombia",
+    1: "USA vs Morocco",
+    2: "Argentina vs Peru",
+    3: "Brazil vs Serbia",
+    4: "England vs Denmark",
+    5: "France vs Australia",
+    6: "Germany vs Japan",
+    7: "Spain vs Netherlands",
+    8: "Portugal vs Canada",
+    9: "Italy vs South Korea",
+    10: "Nigeria vs Senegal",
+    11: "Uruguay vs Croatia",
+}
+
+OUTCOME_LABELS = ["Home Win", "Draw", "Away Win"]
+
+
 def get_stats(conn, since_minutes=30):
     cutoff = int(time.time()) - since_minutes * 60
     rows = conn.execute(
@@ -166,6 +184,8 @@ def get_stats(conn, since_minutes=30):
         "total_volume_wei": 0,
         "matches_resolved": 0,
         "recent_events": [],
+        "match_breakdown": {},
+        "unique_minters": set(),
     }
 
     for event_type, data_str, ts in rows:
@@ -173,6 +193,20 @@ def get_stats(conn, since_minutes=30):
         if event_type == "ConvictionMinted":
             stats["total_mints"] += 1
             stats["total_volume_wei"] += int(data.get("stakeAmount", 0))
+            stats["unique_minters"].add(data.get("minter", ""))
+
+            # Per-match breakdown
+            match_id = data.get("matchId", -1)
+            match_name = MATCH_NAMES.get(match_id, f"Match {match_id}")
+            if match_name not in stats["match_breakdown"]:
+                stats["match_breakdown"][match_name] = {"mints": 0, "outcomes": [0, 0, 0], "volume_wei": 0}
+            mb = stats["match_breakdown"][match_name]
+            mb["mints"] += 1
+            mb["volume_wei"] += int(data.get("stakeAmount", 0))
+            outcome = data.get("outcome", 0)
+            if 0 <= outcome <= 2:
+                mb["outcomes"][outcome] += 1
+
         elif event_type == "NFTPurchased":
             stats["total_trades"] += 1
             stats["total_volume_wei"] += int(data.get("price", 0))
@@ -181,6 +215,16 @@ def get_stats(conn, since_minutes=30):
         stats["recent_events"].append({"type": event_type, "data": data, "timestamp": ts})
 
     stats["total_volume_okb"] = round(stats["total_volume_wei"] / 1e18, 4)
+    stats["unique_minter_count"] = len(stats["unique_minters"])
+    stats.pop("unique_minters")  # not JSON serializable
+
+    # Add readable outcome labels to match breakdown
+    for match_name, mb in stats["match_breakdown"].items():
+        mb["volume_okb"] = round(mb["volume_wei"] / 1e18, 4)
+        mb["sentiment"] = {OUTCOME_LABELS[i]: mb["outcomes"][i] for i in range(3)}
+        mb.pop("outcomes")
+        mb.pop("volume_wei")
+
     return stats
 
 
