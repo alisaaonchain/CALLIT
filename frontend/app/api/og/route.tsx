@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 const MATCHES: Record<string, [string, string, string, string, string]> = {
   "0": ["Mexico", "Colombia", "\u{1F1F2}\u{1F1FD}", "\u{1F1E8}\u{1F1F4}", "A"],
