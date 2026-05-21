@@ -30,7 +30,7 @@ export function MintModal({
 }: MintModalProps) {
   const [outcome, setOutcome] = useState<number>(0);
   const [amount, setAmount] = useState("0.01");
-  const { isConnected, chainId } = useAccount();
+  const { isConnected, chainId, address } = useAccount();
   const { switchChainAsync } = useSwitchChain();
 
   const { data: hash, writeContract, isPending, error } = useWriteContract();
@@ -92,6 +92,8 @@ export function MintModal({
             stakeAmount={amount}
             txHash={hash}
             matchGroup={matchGroup}
+            contractMatchId={matchId}
+            walletAddress={address}
           />
         ) : (
           <div className="space-y-4">

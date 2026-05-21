@@ -22,6 +22,7 @@ interface NFTCardProps {
   homeFlagEmoji: string;
   awayFlagEmoji: string;
   matchGroup: string;
+  contractMatchId: number;
 }
 
 export function NFTCard({
@@ -38,6 +39,7 @@ export function NFTCard({
   homeFlagEmoji,
   awayFlagEmoji,
   matchGroup,
+  contractMatchId,
 }: NFTCardProps) {
   const { chainId } = useAccount();
   const { switchChainAsync } = useSwitchChain();
@@ -131,7 +133,13 @@ export function NFTCard({
           ? `${homeFlag} ${homeTeam} beats ${awayTeam}`
           : `${awayFlag} ${awayTeam} beats ${homeTeam}`;
 
-    const text = `I just called it.\n\n${prediction}\n\n${stakeOkb} OKB locked on-chain via @callitxq\n\nreceipts after full time 👀\n\nhttps://callitt.vercel.app`;
+    const receiptParams = new URLSearchParams({
+      match: contractMatchId.toString(),
+      outcome: outcome.toString(),
+      stake: stakeOkb,
+    });
+    const receiptUrl = `https://callitt.vercel.app/receipt?${receiptParams.toString()}`;
+    const text = `I just called it.\n\n${prediction}\n\n${stakeOkb} OKB locked on-chain via @callitxq\n\nreceipts after full time 👀\n\n${receiptUrl}`;
     return `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
   };
 

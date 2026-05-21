@@ -10,16 +10,22 @@ interface ConvictionReceiptProps {
   stakeAmount: string;
   txHash?: string;
   matchGroup: string;
+  contractMatchId: number;
+  walletAddress?: string;
 }
 
-function getShareText({
-  homeTeam,
-  awayTeam,
-  homeFlagEmoji,
-  awayFlagEmoji,
-  outcomeLabel,
-  stakeAmount,
-}: ConvictionReceiptProps) {
+function getReceiptUrl(props: ConvictionReceiptProps) {
+  const params = new URLSearchParams({
+    match: props.contractMatchId.toString(),
+    outcome: props.outcome.toString(),
+    stake: props.stakeAmount,
+    ...(props.walletAddress ? { wallet: props.walletAddress } : {}),
+  });
+  return `https://callitt.vercel.app/receipt?${params.toString()}`;
+}
+
+function getShareText(props: ConvictionReceiptProps) {
+  const { homeTeam, awayTeam, homeFlagEmoji, awayFlagEmoji, outcomeLabel, stakeAmount } = props;
   const flag = (team: string, emoji: string) =>
     team === "England" ? "ENG" : emoji;
 
@@ -30,7 +36,8 @@ function getShareText({
         ? `${flag(homeTeam, homeFlagEmoji)} ${homeTeam} beats ${awayTeam}`
         : `${flag(awayTeam, awayFlagEmoji)} ${awayTeam} beats ${homeTeam}`;
 
-  return `I just called it.\n\n${prediction}\n\n${stakeAmount} OKB locked on-chain via @callitxq\n\nreceipts after full time 👀\n\nhttps://callitt.vercel.app`;
+  const receiptUrl = getReceiptUrl(props);
+  return `I just called it.\n\n${prediction}\n\n${stakeAmount} OKB locked on-chain via @callitxq\n\nreceipts after full time 👀\n\n${receiptUrl}`;
 }
 
 export function ConvictionReceipt(props: ConvictionReceiptProps) {

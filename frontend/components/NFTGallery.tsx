@@ -132,6 +132,7 @@ export function NFTGallery({
               homeFlagEmoji={homeFlagEmoji}
               awayFlagEmoji={awayFlagEmoji}
               matchGroup={matchGroup}
+              contractMatchId={contractMatchId}
             />
           ))}
         </div>
