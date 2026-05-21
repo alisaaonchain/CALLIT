@@ -1,6 +1,6 @@
 "use client";
 
-// Map team names to ISO 3166-1 alpha-2 codes for flagcdn.com
+// Map team names to ISO 3166-1 alpha-2 codes for circle-flags
 const TEAM_CODES: Record<string, string> = {
   Mexico: "mx",
   Colombia: "co",
@@ -35,9 +35,9 @@ interface FlagProps {
 }
 
 const SIZES = {
-  sm: { w: 24, h: 18, cls: "w-6 h-[18px]" },
-  md: { w: 40, h: 30, cls: "w-10 h-[30px]" },
-  lg: { w: 64, h: 48, cls: "w-16 h-12" },
+  sm: { px: 24, cls: "w-6 h-6" },
+  md: { px: 32, cls: "w-8 h-8" },
+  lg: { px: 48, cls: "w-12 h-12" },
 };
 
 export function Flag({ team, size = "md", className = "" }: FlagProps) {
@@ -54,12 +54,11 @@ export function Flag({ team, size = "md", className = "" }: FlagProps) {
 
   return (
     <img
-      src={`https://flagcdn.com/w${s.w}/${code}.png`}
-      srcSet={`https://flagcdn.com/w${s.w * 2}/${code}.png 2x`}
-      width={s.w}
-      height={s.h}
+      src={`https://hatscripts.github.io/circle-flags/flags/${code}.svg`}
+      width={s.px}
+      height={s.px}
       alt={team}
-      className={`${s.cls} rounded-sm object-cover ${className}`}
+      className={`${s.cls} rounded-full ${className}`}
       loading="lazy"
     />
   );
