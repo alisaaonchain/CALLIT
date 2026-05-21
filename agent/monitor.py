@@ -104,6 +104,9 @@ DECODERS = {
 }
 
 
+BATCH_SIZE = 500  # Safe limit for X Layer RPC
+
+
 def poll_events(w3, conn):
     if not MARKET_ADDRESS:
         return []
@@ -119,41 +122,49 @@ def poll_events(w3, conn):
     if current_block <= last_block:
         return []
 
-    from_block = last_block + 1
-    # Larger batch to catch up faster
-    to_block = min(from_block + 2000, current_block)
+    all_events = []
+    scan_from = last_block + 1
 
-    logs = w3.eth.get_logs({
-        "fromBlock": from_block,
-        "toBlock": to_block,
-        "address": Web3.to_checksum_address(MARKET_ADDRESS),
-    })
+    # Chunk through blocks in safe batch sizes
+    while scan_from <= current_block:
+        to_block = min(scan_from + BATCH_SIZE, current_block)
 
-    new_events = []
-    block_ts_cache = {}
-    for log in logs:
-        topic0 = log["topics"][0].hex() if isinstance(log["topics"][0], bytes) else log["topics"][0]
-        if topic0 in DECODERS:
-            event_name, decoder = DECODERS[topic0]
-            raw_log = {
-                "topics": [t.hex() if isinstance(t, bytes) else t for t in log["topics"]],
-                "data": log["data"].hex() if isinstance(log["data"], bytes) else log["data"],
-            }
-            decoded = decoder(raw_log)
-            blk_num = log["blockNumber"]
-            if blk_num not in block_ts_cache:
-                block_ts_cache[blk_num] = w3.eth.get_block(blk_num)["timestamp"]
-            timestamp = block_ts_cache[blk_num]
+        try:
+            logs = w3.eth.get_logs({
+                "fromBlock": scan_from,
+                "toBlock": to_block,
+                "address": Web3.to_checksum_address(MARKET_ADDRESS),
+            })
+        except Exception as e:
+            print(f"[poll] get_logs error for blocks {scan_from}-{to_block}: {e}")
+            break
 
-            conn.execute(
-                "INSERT INTO events (block_number, tx_hash, event_type, data, timestamp) VALUES (?, ?, ?, ?, ?)",
-                (log["blockNumber"], log["transactionHash"].hex(), event_name, json.dumps(decoded), timestamp)
-            )
-            new_events.append({"type": event_name, "data": decoded, "timestamp": timestamp})
+        block_ts_cache = {}
+        for log in logs:
+            topic0 = log["topics"][0].hex() if isinstance(log["topics"][0], bytes) else log["topics"][0]
+            if topic0 in DECODERS:
+                event_name, decoder = DECODERS[topic0]
+                raw_log = {
+                    "topics": [t.hex() if isinstance(t, bytes) else t for t in log["topics"]],
+                    "data": log["data"].hex() if isinstance(log["data"], bytes) else log["data"],
+                }
+                decoded = decoder(raw_log)
+                blk_num = log["blockNumber"]
+                if blk_num not in block_ts_cache:
+                    block_ts_cache[blk_num] = w3.eth.get_block(blk_num)["timestamp"]
+                timestamp = block_ts_cache[blk_num]
 
-    set_last_block(conn, to_block)
-    conn.commit()
-    return new_events
+                conn.execute(
+                    "INSERT INTO events (block_number, tx_hash, event_type, data, timestamp) VALUES (?, ?, ?, ?, ?)",
+                    (log["blockNumber"], log["transactionHash"].hex(), event_name, json.dumps(decoded), timestamp)
+                )
+                all_events.append({"type": event_name, "data": decoded, "timestamp": timestamp})
+
+        set_last_block(conn, to_block)
+        conn.commit()
+        scan_from = to_block + 1
+
+    return all_events
 
 
 MATCH_NAMES = {
