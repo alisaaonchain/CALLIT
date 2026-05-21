@@ -3,387 +3,118 @@ import { NextRequest } from "next/server";
 
 export const runtime = "edge";
 
-const MATCH_DATA: Record<string, { home: string; away: string; homeFlag: string; awayFlag: string; group: string }> = {
-  "0": { home: "Mexico", away: "Colombia", homeFlag: "🇲🇽", awayFlag: "🇨🇴", group: "A" },
-  "1": { home: "USA", away: "Morocco", homeFlag: "🇺🇸", awayFlag: "🇲🇦", group: "B" },
-  "2": { home: "Argentina", away: "Peru", homeFlag: "🇦🇷", awayFlag: "🇵🇪", group: "C" },
-  "3": { home: "Brazil", away: "Serbia", homeFlag: "🇧🇷", awayFlag: "🇷🇸", group: "D" },
-  "4": { home: "England", away: "Denmark", homeFlag: "ENG", awayFlag: "🇩🇰", group: "E" },
-  "5": { home: "France", away: "Australia", homeFlag: "🇫🇷", awayFlag: "🇦🇺", group: "F" },
-  "6": { home: "Germany", away: "Japan", homeFlag: "🇩🇪", awayFlag: "🇯🇵", group: "G" },
-  "7": { home: "Spain", away: "Netherlands", homeFlag: "🇪🇸", awayFlag: "🇳🇱", group: "H" },
-  "8": { home: "Portugal", away: "Canada", homeFlag: "🇵🇹", awayFlag: "🇨🇦", group: "A" },
-  "9": { home: "Italy", away: "South Korea", homeFlag: "🇮🇹", awayFlag: "🇰🇷", group: "B" },
-  "10": { home: "Nigeria", away: "Senegal", homeFlag: "🇳🇬", awayFlag: "🇸🇳", group: "C" },
-  "11": { home: "Uruguay", away: "Croatia", homeFlag: "🇺🇾", awayFlag: "🇭🇷", group: "D" },
+const MATCHES: Record<string, [string, string, string, string, string]> = {
+  "0": ["Mexico", "Colombia", "\u{1F1F2}\u{1F1FD}", "\u{1F1E8}\u{1F1F4}", "A"],
+  "1": ["USA", "Morocco", "\u{1F1FA}\u{1F1F8}", "\u{1F1F2}\u{1F1E6}", "B"],
+  "2": ["Argentina", "Peru", "\u{1F1E6}\u{1F1F7}", "\u{1F1F5}\u{1F1EA}", "C"],
+  "3": ["Brazil", "Serbia", "\u{1F1E7}\u{1F1F7}", "\u{1F1F7}\u{1F1F8}", "D"],
+  "4": ["England", "Denmark", "ENG", "\u{1F1E9}\u{1F1F0}", "E"],
+  "5": ["France", "Australia", "\u{1F1EB}\u{1F1F7}", "\u{1F1E6}\u{1F1FA}", "F"],
+  "6": ["Germany", "Japan", "\u{1F1E9}\u{1F1EA}", "\u{1F1EF}\u{1F1F5}", "G"],
+  "7": ["Spain", "Netherlands", "\u{1F1EA}\u{1F1F8}", "\u{1F1F3}\u{1F1F1}", "H"],
+  "8": ["Portugal", "Canada", "\u{1F1F5}\u{1F1F9}", "\u{1F1E8}\u{1F1E6}", "A"],
+  "9": ["Italy", "South Korea", "\u{1F1EE}\u{1F1F9}", "\u{1F1F0}\u{1F1F7}", "B"],
+  "10": ["Nigeria", "Senegal", "\u{1F1F3}\u{1F1EC}", "\u{1F1F8}\u{1F1F3}", "C"],
+  "11": ["Uruguay", "Croatia", "\u{1F1FA}\u{1F1FE}", "\u{1F1ED}\u{1F1F7}", "D"],
 };
 
-const OUTCOME_LABELS = ["HOME WIN", "DRAW", "AWAY WIN"];
-
 export async function GET(req: NextRequest) {
-  const { searchParams } = new URL(req.url);
-  const matchId = searchParams.get("match") ?? "0";
-  const outcome = parseInt(searchParams.get("outcome") ?? "0");
-  const stake = searchParams.get("stake") ?? "0.01";
-  const wallet = searchParams.get("wallet") ?? "";
+  const sp = new URL(req.url).searchParams;
+  const mid = sp.get("match") ?? "0";
+  const oc = parseInt(sp.get("outcome") ?? "0");
+  const stake = sp.get("stake") ?? "0.01";
 
-  const match = MATCH_DATA[matchId] ?? MATCH_DATA["0"];
-  const outcomeLabel = OUTCOME_LABELS[outcome] ?? "HOME WIN";
-  const shortWallet = wallet ? `${wallet.slice(0, 6)}...${wallet.slice(-4)}` : "";
-
-  const predictionText =
-    outcome === 1
-      ? `${match.home} draws ${match.away}`
-      : outcome === 2
-        ? `${match.away} beats ${match.home}`
-        : `${match.home} beats ${match.away}`;
+  const m = MATCHES[mid] ?? MATCHES["0"];
+  const [home, away, hf, af, group] = m;
+  const call = oc === 1 ? "DRAW" : oc === 2 ? "AWAY WIN" : "HOME WIN";
 
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "1200px",
-          height: "630px",
+      <div style={{
+        width: 1200, height: 630, display: "flex", flexDirection: "column",
+        background: "#0a0a0a", padding: "50px 60px", fontFamily: "sans-serif",
+        position: "relative",
+      }}>
+        {/* Top green line */}
+        <div style={{
+          position: "absolute", top: 0, left: 0, right: 0, height: 4,
+          background: "linear-gradient(90deg, transparent, #00ff88, transparent)",
           display: "flex",
-          background: "#0a0a0a",
-          position: "relative",
-          fontFamily: "sans-serif",
-        }}
-      >
-        {/* Background gradient */}
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background: "radial-gradient(ellipse at 50% 0%, rgba(0,255,136,0.08) 0%, transparent 60%)",
-            display: "flex",
-          }}
-        />
+        }} />
 
-        {/* Main content */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            width: "100%",
-            height: "100%",
-            padding: "48px 60px",
-            position: "relative",
-          }}
-        >
-          {/* Top bar */}
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              marginBottom: "32px",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div
-                style={{
-                  fontSize: "36px",
-                  fontWeight: 900,
-                  color: "#00ff88",
-                  letterSpacing: "-1px",
-                }}
-              >
-                CALLIT
-              </div>
-              <div
-                style={{
-                  fontSize: "14px",
-                  color: "rgba(255,255,255,0.3)",
-                  letterSpacing: "2px",
-                }}
-              >
-                CONVICTION RECEIPT
-              </div>
-            </div>
-            <div
-              style={{
-                fontSize: "14px",
-                color: "rgba(255,255,255,0.3)",
-                letterSpacing: "2px",
-              }}
-            >
-              GROUP {match.group} · WORLD CUP 2026
-            </div>
+        {/* Header */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <span style={{ fontSize: 38, fontWeight: 900, color: "#00ff88" }}>CALLIT</span>
+            <span style={{ fontSize: 14, color: "rgba(255,255,255,0.3)", letterSpacing: 2 }}>CONVICTION RECEIPT</span>
           </div>
+          <span style={{ fontSize: 14, color: "rgba(255,255,255,0.3)", letterSpacing: 2 }}>
+            GROUP {group}
+          </span>
+        </div>
 
-          {/* Match section */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "48px",
-              marginBottom: "36px",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: "8px",
-              }}
-            >
-              <div style={{ fontSize: "64px" }}>{match.homeFlag}</div>
-              <div
-                style={{
-                  fontSize: "28px",
-                  fontWeight: 800,
-                  color: "white",
-                  letterSpacing: "1px",
-                }}
-              >
-                {match.home.toUpperCase()}
-              </div>
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: "4px",
-              }}
-            >
-              <div
-                style={{
-                  fontSize: "18px",
-                  color: "rgba(255,255,255,0.2)",
-                  letterSpacing: "4px",
-                }}
-              >
-                VS
-              </div>
-              <div
-                style={{
-                  width: "4px",
-                  height: "40px",
-                  background: "#00ff88",
-                  borderRadius: "2px",
-                }}
-              />
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: "8px",
-              }}
-            >
-              <div style={{ fontSize: "64px" }}>{match.awayFlag}</div>
-              <div
-                style={{
-                  fontSize: "28px",
-                  fontWeight: 800,
-                  color: "white",
-                  letterSpacing: "1px",
-                }}
-              >
-                {match.away.toUpperCase()}
-              </div>
-            </div>
+        {/* Teams */}
+        <div style={{
+          display: "flex", alignItems: "center", justifyContent: "center",
+          gap: 50, marginTop: 40,
+        }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <span style={{ fontSize: 60 }}>{hf}</span>
+            <span style={{ fontSize: 26, fontWeight: 800, color: "white", marginTop: 8 }}>
+              {home.toUpperCase()}
+            </span>
           </div>
-
-          {/* Prediction banner */}
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              marginBottom: "28px",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "16px",
-                background: "rgba(0,255,136,0.1)",
-                border: "2px solid rgba(0,255,136,0.3)",
-                borderRadius: "16px",
-                padding: "16px 40px",
-              }}
-            >
-              <div
-                style={{
-                  fontSize: "14px",
-                  color: "rgba(255,255,255,0.4)",
-                  letterSpacing: "2px",
-                }}
-              >
-                MY CALL
-              </div>
-              <div
-                style={{
-                  width: "2px",
-                  height: "24px",
-                  background: "rgba(0,255,136,0.3)",
-                }}
-              />
-              <div
-                style={{
-                  fontSize: "24px",
-                  fontWeight: 800,
-                  color: "#00ff88",
-                  letterSpacing: "2px",
-                }}
-              >
-                {outcomeLabel}
-              </div>
-            </div>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <span style={{ fontSize: 16, color: "rgba(255,255,255,0.2)", letterSpacing: 4 }}>VS</span>
+            <div style={{ width: 3, height: 36, background: "#00ff88", marginTop: 6, borderRadius: 2, display: "flex" }} />
           </div>
-
-          {/* Bottom stats */}
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              gap: "48px",
-              marginTop: "auto",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: "4px",
-              }}
-            >
-              <div
-                style={{
-                  fontSize: "12px",
-                  color: "rgba(255,255,255,0.3)",
-                  letterSpacing: "2px",
-                }}
-              >
-                STAKED
-              </div>
-              <div
-                style={{
-                  fontSize: "28px",
-                  fontWeight: 800,
-                  color: "#00ff88",
-                }}
-              >
-                {stake} OKB
-              </div>
-            </div>
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: "4px",
-              }}
-            >
-              <div
-                style={{
-                  fontSize: "12px",
-                  color: "rgba(255,255,255,0.3)",
-                  letterSpacing: "2px",
-                }}
-              >
-                STATUS
-              </div>
-              <div
-                style={{
-                  fontSize: "28px",
-                  fontWeight: 800,
-                  color: "#00ff88",
-                }}
-              >
-                ON-CHAIN
-              </div>
-            </div>
-            {shortWallet && (
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  gap: "4px",
-                }}
-              >
-                <div
-                  style={{
-                    fontSize: "12px",
-                    color: "rgba(255,255,255,0.3)",
-                    letterSpacing: "2px",
-                  }}
-                >
-                  CALLER
-                </div>
-                <div
-                  style={{
-                    fontSize: "28px",
-                    fontWeight: 800,
-                    color: "rgba(255,255,255,0.6)",
-                  }}
-                >
-                  {shortWallet}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Bottom bar */}
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              marginTop: "24px",
-              paddingTop: "16px",
-              borderTop: "1px solid rgba(255,255,255,0.08)",
-            }}
-          >
-            <div
-              style={{
-                fontSize: "13px",
-                color: "rgba(255,255,255,0.2)",
-              }}
-            >
-              callitt.vercel.app
-            </div>
-            <div
-              style={{
-                fontSize: "13px",
-                color: "rgba(255,255,255,0.2)",
-              }}
-            >
-              Built on X Layer
-            </div>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <span style={{ fontSize: 60 }}>{af}</span>
+            <span style={{ fontSize: 26, fontWeight: 800, color: "white", marginTop: 8 }}>
+              {away.toUpperCase()}
+            </span>
           </div>
         </div>
 
-        {/* Green accent line at top */}
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: "4px",
-            background: "linear-gradient(90deg, transparent, #00ff88, transparent)",
-            display: "flex",
-          }}
-        />
+        {/* Prediction box */}
+        <div style={{
+          display: "flex", justifyContent: "center", marginTop: 36,
+        }}>
+          <div style={{
+            display: "flex", alignItems: "center", gap: 16,
+            background: "rgba(0,255,136,0.1)", border: "2px solid rgba(0,255,136,0.3)",
+            borderRadius: 14, padding: "14px 40px",
+          }}>
+            <span style={{ fontSize: 14, color: "rgba(255,255,255,0.4)", letterSpacing: 2 }}>MY CALL</span>
+            <div style={{ width: 2, height: 22, background: "rgba(0,255,136,0.3)", display: "flex" }} />
+            <span style={{ fontSize: 24, fontWeight: 800, color: "#00ff88", letterSpacing: 2 }}>{call}</span>
+          </div>
+        </div>
+
+        {/* Bottom stats */}
+        <div style={{
+          display: "flex", justifyContent: "center", gap: 60, marginTop: "auto",
+        }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <span style={{ fontSize: 12, color: "rgba(255,255,255,0.3)", letterSpacing: 2 }}>STAKED</span>
+            <span style={{ fontSize: 28, fontWeight: 800, color: "#00ff88", marginTop: 4 }}>{stake} OKB</span>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <span style={{ fontSize: 12, color: "rgba(255,255,255,0.3)", letterSpacing: 2 }}>STATUS</span>
+            <span style={{ fontSize: 28, fontWeight: 800, color: "#00ff88", marginTop: 4 }}>ON-CHAIN</span>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div style={{
+          display: "flex", justifyContent: "space-between", marginTop: 20,
+          paddingTop: 14, borderTop: "1px solid rgba(255,255,255,0.08)",
+        }}>
+          <span style={{ fontSize: 13, color: "rgba(255,255,255,0.2)" }}>callitt.vercel.app</span>
+          <span style={{ fontSize: 13, color: "rgba(255,255,255,0.2)" }}>Built on X Layer</span>
+        </div>
       </div>
     ),
-    {
-      width: 1200,
-      height: 630,
-    }
+    { width: 1200, height: 630 },
   );
 }
