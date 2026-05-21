@@ -198,6 +198,9 @@ export default function MatchPage() {
         matchId={match.contractMatchId}
         homeTeam={match.homeTeam}
         awayTeam={match.awayTeam}
+        homeFlagEmoji={match.homeFlagEmoji}
+        awayFlagEmoji={match.awayFlagEmoji}
+        matchGroup={match.group}
         isOpen={mintOpen}
         onClose={() => setMintOpen(false)}
       />
@@ -216,6 +219,9 @@ export default function MatchPage() {
           winningOutcome={raw?.winningOutcome ?? 255}
           homeTeam={match.homeTeam}
           awayTeam={match.awayTeam}
+          homeFlagEmoji={match.homeFlagEmoji}
+          awayFlagEmoji={match.awayFlagEmoji}
+          matchGroup={match.group}
         />
       </div>
     </div>

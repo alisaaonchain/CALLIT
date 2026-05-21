@@ -17,6 +17,11 @@ interface NFTCardProps {
   isResolved: boolean;
   isWinner: boolean;
   canTrade: boolean;
+  homeTeam: string;
+  awayTeam: string;
+  homeFlagEmoji: string;
+  awayFlagEmoji: string;
+  matchGroup: string;
 }
 
 export function NFTCard({
@@ -28,6 +33,11 @@ export function NFTCard({
   isResolved,
   isWinner,
   canTrade,
+  homeTeam,
+  awayTeam,
+  homeFlagEmoji,
+  awayFlagEmoji,
+  matchGroup,
 }: NFTCardProps) {
   const { chainId } = useAccount();
   const { switchChainAsync } = useSwitchChain();
@@ -110,6 +120,21 @@ export function NFTCard({
 
   const isLoser = isResolved && !isWinner;
 
+  const getShareUrl = () => {
+    const homeFlag = homeTeam === "England" ? "ENG" : homeFlagEmoji;
+    const awayFlag = awayTeam === "England" ? "ENG" : awayFlagEmoji;
+    const stakeOkb = Number(formatEther(stakeAmount)).toFixed(3);
+    const prediction =
+      label === "Draw"
+        ? `${homeFlag} ${homeTeam} draws ${awayTeam} ${awayFlag}`
+        : label.includes(homeTeam)
+          ? `${homeFlag} ${homeTeam} beats ${awayTeam}`
+          : `${awayFlag} ${awayTeam} beats ${homeTeam}`;
+
+    const text = `I just called it.\n\n${prediction}\n\n${stakeOkb} OKB locked on-chain via @callitxq\n\nreceipts after full time 👀\n\nhttps://callitt.vercel.app`;
+    return `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+  };
+
   return (
     <div
       className={`p-3 rounded-lg border transition-all ${
@@ -132,7 +157,21 @@ export function NFTCard({
         </span>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 flex-wrap">
+        {/* Share button */}
+        <a
+          href={getShareUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-2.5 py-1.5 bg-white/10 text-white/60 text-xs font-bold font-condensed rounded-lg hover:bg-white/20 hover:text-white transition-all flex items-center gap-1"
+          title="Share on X"
+        >
+          <svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+          SHARE
+        </a>
+
         {/* Claim for winners */}
         {isWinner && !claimed && (
           <button

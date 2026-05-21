@@ -13,6 +13,9 @@ interface NFTGalleryProps {
   winningOutcome: number;
   homeTeam: string;
   awayTeam: string;
+  homeFlagEmoji: string;
+  awayFlagEmoji: string;
+  matchGroup: string;
 }
 
 export function NFTGallery({
@@ -21,6 +24,9 @@ export function NFTGallery({
   winningOutcome,
   homeTeam,
   awayTeam,
+  homeFlagEmoji,
+  awayFlagEmoji,
+  matchGroup,
 }: NFTGalleryProps) {
   const { address, isConnected } = useAccount();
 
@@ -121,6 +127,11 @@ export function NFTGallery({
               isResolved={isResolved}
               isWinner={isResolved && nft.outcome === winningOutcome}
               canTrade={canTrade}
+              homeTeam={homeTeam}
+              awayTeam={awayTeam}
+              homeFlagEmoji={homeFlagEmoji}
+              awayFlagEmoji={awayFlagEmoji}
+              matchGroup={matchGroup}
             />
           ))}
         </div>
