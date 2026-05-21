@@ -96,7 +96,7 @@ export default function MatchPage() {
         &larr; ALL MATCHES
       </Link>
 
-      <div className="glass rounded-2xl p-6 sm:p-8 mb-6">
+      <div className="glass rounded-2xl p-6 sm:p-8 mb-6 animate-fade-in">
         <div className="flex items-center justify-between mb-6">
           <span className="text-[10px] sm:text-xs font-mono text-white/30 truncate max-w-[60%]">
             GROUP {match.group} &middot; {match.venue}

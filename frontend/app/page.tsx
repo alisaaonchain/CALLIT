@@ -13,15 +13,15 @@ export default function Home() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="text-center mb-12">
-        <h1 className="text-5xl sm:text-7xl font-extrabold font-condensed tracking-tight mb-3">
+      <div className="text-center mb-12 hero-gradient py-8 -mx-4 px-4 rounded-3xl">
+        <h1 className="text-5xl sm:text-7xl font-extrabold font-condensed tracking-tight mb-3 animate-fade-in">
           CALL IT BEFORE
           <br />
           <span className="text-pitch text-glow">THE WHISTLE.</span>
         </h1>
-        <p className="text-white/40 font-mono text-sm max-w-md mx-auto">
+        <p className="text-white/40 font-mono text-sm max-w-lg mx-auto animate-fade-in-delay">
           Mint conviction NFTs on World Cup 2026 outcomes. Trade sentiment live.
-          Winners split the pool.
+          Winners split the pool. All on X Layer.
         </p>
       </div>
 

@@ -57,7 +57,7 @@ export function MatchCard({ match }: { match: Match }) {
 
   return (
     <Link href={`/match/${match.id}`}>
-      <div className="glass rounded-xl p-5 hover:border-pitch/20 transition-all duration-300 group cursor-pointer">
+      <div className="glass rounded-xl p-5 hover:border-pitch/20 transition-all duration-300 group cursor-pointer card-hover">
         <div className="flex items-center justify-between mb-4">
           <span className="text-xs font-mono text-white/30">
             GROUP {match.group}
