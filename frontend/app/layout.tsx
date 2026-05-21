@@ -78,7 +78,7 @@ export default function RootLayout({
               </div>
             </div>
           </nav>
-          <main className="pt-20 pb-12">{children}</main>
+          <main className="pt-20 pb-12 relative z-10">{children}</main>
         </Providers>
       </body>
     </html>
