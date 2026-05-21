@@ -46,16 +46,16 @@ export default function RootLayout({
                   X LAYER
                 </span>
               </Link>
-              <div className="flex items-center gap-6">
+              <div className="flex items-center gap-3 sm:gap-6">
                 <Link
                   href="/"
-                  className="text-sm text-white/60 hover:text-white transition-colors font-condensed tracking-wide"
+                  className="text-xs sm:text-sm text-white/60 hover:text-white transition-colors font-condensed tracking-wide"
                 >
                   MATCHES
                 </Link>
                 <Link
                   href="/leaderboard"
-                  className="text-sm text-white/60 hover:text-white transition-colors font-condensed tracking-wide"
+                  className="text-xs sm:text-sm text-white/60 hover:text-white transition-colors font-condensed tracking-wide hidden sm:block"
                 >
                   LEADERBOARD
                 </Link>

@@ -112,13 +112,13 @@ def poll_events(w3, conn):
     current_block = w3.eth.block_number
 
     if last_block is None:
-        last_block = max(current_block - 1000, 0)
+        last_block = max(current_block - 100, 0)
 
     if current_block <= last_block:
         return []
 
     from_block = last_block + 1
-    to_block = min(from_block + 2000, current_block)
+    to_block = min(from_block + 500, current_block)
 
     logs = w3.eth.get_logs({
         "fromBlock": from_block,

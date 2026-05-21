@@ -34,7 +34,7 @@ function Countdown({ kickoffUTC }: { kickoffUTC: number }) {
   }, [kickoffUTC]);
 
   return (
-    <div className="text-3xl font-mono font-bold text-pitch text-glow">
+    <div className="text-lg sm:text-3xl font-mono font-bold text-pitch text-glow">
       {timeLeft}
     </div>
   );
@@ -97,7 +97,7 @@ export default function MatchPage() {
 
       <div className="glass rounded-2xl p-6 sm:p-8 mb-6">
         <div className="flex items-center justify-between mb-6">
-          <span className="text-xs font-mono text-white/30">
+          <span className="text-[10px] sm:text-xs font-mono text-white/30 truncate max-w-[60%]">
             GROUP {match.group} &middot; {match.venue}
           </span>
           <span className={`px-3 py-1 rounded-full text-xs font-mono font-bold ${badge.className}`}>
@@ -107,18 +107,36 @@ export default function MatchPage() {
 
         <div className="flex items-center justify-between mb-8">
           <div className="text-center flex-1">
-            <div className="text-5xl mb-2">{match.homeFlagEmoji}</div>
-            <div className="text-2xl font-bold font-condensed tracking-wide">
+            <div className="text-4xl sm:text-5xl mb-2">
+              {match.homeTeam === "England" ? (
+                <span className="text-2xl sm:text-3xl font-bold text-white/70">ENG</span>
+              ) : (
+                match.homeFlagEmoji
+              )}
+            </div>
+            <div className="text-lg sm:text-2xl font-bold font-condensed tracking-wide">
               {match.homeTeam}
             </div>
           </div>
-          <div className="px-8 text-center">
-            <div className="text-white/20 font-mono text-sm mb-2">VS</div>
-            <Countdown kickoffUTC={match.kickoffUTC} />
+          <div className="px-3 sm:px-8 text-center">
+            <div className="text-white/20 font-mono text-xs sm:text-sm mb-2">VS</div>
+            {(!stateLabel || stateLabel === "UPCOMING") ? (
+              <Countdown kickoffUTC={match.kickoffUTC} />
+            ) : (
+              <div className="text-lg sm:text-xl font-mono font-bold text-pitch text-glow">
+                {stateLabel}
+              </div>
+            )}
           </div>
           <div className="text-center flex-1">
-            <div className="text-5xl mb-2">{match.awayFlagEmoji}</div>
-            <div className="text-2xl font-bold font-condensed tracking-wide">
+            <div className="text-4xl sm:text-5xl mb-2">
+              {match.awayTeam === "England" ? (
+                <span className="text-2xl sm:text-3xl font-bold text-white/70">ENG</span>
+              ) : (
+                match.awayFlagEmoji
+              )}
+            </div>
+            <div className="text-lg sm:text-2xl font-bold font-condensed tracking-wide">
               {match.awayTeam}
             </div>
           </div>
@@ -136,17 +154,17 @@ export default function MatchPage() {
             <button
               key={i}
               onClick={() => isMintable && setMintOpen(true)}
-              className={`relative overflow-hidden rounded-xl p-4 border bg-gradient-to-b transition-all duration-300 ${
+              className={`relative overflow-hidden rounded-xl p-3 sm:p-4 border bg-gradient-to-b transition-all duration-300 ${
                 isMintable ? "cursor-pointer" : "cursor-default opacity-70"
               } ${outcomeColors[i]}`}
             >
-              <div className={`text-lg font-bold font-condensed tracking-wide ${outcomeActiveColors[i]}`}>
+              <div className={`text-sm sm:text-lg font-bold font-condensed tracking-wide ${outcomeActiveColors[i]}`}>
                 {label}
               </div>
-              <div className="text-2xl font-bold font-mono mt-1">
+              <div className="text-xl sm:text-2xl font-bold font-mono mt-1">
                 {pcts[i]}%
               </div>
-              <div className="text-xs font-mono text-white/30 mt-1">
+              <div className="text-[10px] sm:text-xs font-mono text-white/30 mt-1">
                 {isLoading ? "..." : `${outcomeTotalsFormatted[i]} OKB`}
               </div>
               <div

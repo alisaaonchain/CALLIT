@@ -87,7 +87,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="flex items-center justify-center gap-6 mt-16 mb-8 text-xs font-mono text-white/30">
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 mt-16 mb-8 text-xs font-mono text-white/30">
         <span className="flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-pitch" />
           POWERED BY X LAYER

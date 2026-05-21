@@ -44,10 +44,21 @@ const STATE_STYLES: Record<string, { text: string; className: string }> = {
   RESOLVED: { text: "RESOLVED", className: "text-white/30" },
 };
 
+function TeamFlag({ team, emoji }: { team: string; emoji: string }) {
+  // England subdivision flag doesn't render on many platforms — use text fallback
+  if (team === "England") {
+    return <span className="text-xl font-bold text-white/70" title="England">ENG</span>;
+  }
+  return <span className="text-3xl">{emoji}</span>;
+}
+
 export function MatchCard({ match }: { match: Match }) {
   const { pcts, totalPoolFormatted, stateLabel, isLoading } = useMatchData(match.contractMatchId);
 
   const stateStyle = stateLabel ? STATE_STYLES[stateLabel] ?? STATE_STYLES.UPCOMING : STATE_STYLES.UPCOMING;
+
+  // Show only ONE badge: contract state takes priority, countdown only when no state or UPCOMING
+  const showCountdown = !stateLabel || stateLabel === "UPCOMING";
 
   return (
     <Link href={`/match/${match.id}`}>
@@ -57,16 +68,21 @@ export function MatchCard({ match }: { match: Match }) {
             GROUP {match.group}
           </span>
           <div className="flex items-center gap-2">
-            <span className={`text-xs font-mono font-bold ${stateStyle.className}`}>
-              {isLoading ? "..." : stateStyle.text}
-            </span>
-            <Countdown kickoffUTC={match.kickoffUTC} />
+            {isLoading ? (
+              <span className="text-xs font-mono text-white/40">...</span>
+            ) : showCountdown ? (
+              <Countdown kickoffUTC={match.kickoffUTC} />
+            ) : (
+              <span className={`text-xs font-mono font-bold ${stateStyle.className}`}>
+                {stateStyle.text}
+              </span>
+            )}
           </div>
         </div>
 
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <span className="text-3xl">{match.homeFlagEmoji}</span>
+            <TeamFlag team={match.homeTeam} emoji={match.homeFlagEmoji} />
             <span className="text-lg font-bold font-condensed tracking-wide">
               {match.homeTeam}
             </span>
@@ -76,7 +92,7 @@ export function MatchCard({ match }: { match: Match }) {
             <span className="text-lg font-bold font-condensed tracking-wide">
               {match.awayTeam}
             </span>
-            <span className="text-3xl">{match.awayFlagEmoji}</span>
+            <TeamFlag team={match.awayTeam} emoji={match.awayFlagEmoji} />
           </div>
         </div>
 

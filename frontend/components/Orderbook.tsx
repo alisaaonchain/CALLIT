@@ -181,7 +181,8 @@ export function Orderbook({ contractMatchId, homeTeam, awayTeam, matchState }: O
         </div>
       ) : (
         <div className="space-y-2">
-          <div className="grid grid-cols-5 text-xs font-mono text-white/30 px-3 pb-2 border-b border-white/5">
+          {/* Desktop header */}
+          <div className="hidden sm:grid grid-cols-5 text-xs font-mono text-white/30 px-3 pb-2 border-b border-white/5">
             <span>TOKEN</span>
             <span>PREDICTION</span>
             <span>STAKE</span>
@@ -191,28 +192,50 @@ export function Orderbook({ contractMatchId, homeTeam, awayTeam, matchState }: O
           {activeListings.map((l) => {
             const isMine = address && l.seller.toLowerCase() === address.toLowerCase();
             return (
-              <div
-                key={l.tokenId}
-                className="grid grid-cols-5 items-center text-sm px-3 py-2 rounded-lg hover:bg-white/5 transition-colors"
-              >
-                <span className="font-mono text-white/60">#{l.tokenId}</span>
-                <span className={`font-condensed font-bold ${outcomeColors[l.outcome]}`}>
-                  {labels[l.outcome]}
-                </span>
-                <span className="font-mono text-white/50">
-                  {Number(formatEther(l.stakeAmount)).toFixed(3)}
-                </span>
-                <span className="font-mono text-white">
-                  {Number(formatEther(l.price)).toFixed(3)} OKB
-                </span>
-                <div className="text-right">
-                  {isMine ? (
-                    <DelistButton tokenId={l.tokenId} />
-                  ) : canTrade ? (
-                    <BuyButton tokenId={l.tokenId} price={l.price} />
-                  ) : (
-                    <span className="text-white/30 font-mono text-xs">CLOSED</span>
-                  )}
+              <div key={l.tokenId}>
+                {/* Desktop row */}
+                <div className="hidden sm:grid grid-cols-5 items-center text-sm px-3 py-2 rounded-lg hover:bg-white/5 transition-colors">
+                  <span className="font-mono text-white/60">#{l.tokenId}</span>
+                  <span className={`font-condensed font-bold ${outcomeColors[l.outcome]}`}>
+                    {labels[l.outcome]}
+                  </span>
+                  <span className="font-mono text-white/50">
+                    {Number(formatEther(l.stakeAmount)).toFixed(3)}
+                  </span>
+                  <span className="font-mono text-white">
+                    {Number(formatEther(l.price)).toFixed(3)} OKB
+                  </span>
+                  <div className="text-right">
+                    {isMine ? (
+                      <DelistButton tokenId={l.tokenId} />
+                    ) : canTrade ? (
+                      <BuyButton tokenId={l.tokenId} price={l.price} />
+                    ) : (
+                      <span className="text-white/30 font-mono text-xs">CLOSED</span>
+                    )}
+                  </div>
+                </div>
+                {/* Mobile card */}
+                <div className="sm:hidden bg-white/5 rounded-lg p-3 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-white/60 text-xs">#{l.tokenId}</span>
+                    <span className={`font-condensed font-bold text-sm ${outcomeColors[l.outcome]}`}>
+                      {labels[l.outcome]}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs font-mono">
+                    <span className="text-white/40">Stake: {Number(formatEther(l.stakeAmount)).toFixed(3)}</span>
+                    <span className="text-white font-bold">{Number(formatEther(l.price)).toFixed(3)} OKB</span>
+                  </div>
+                  <div className="flex justify-end">
+                    {isMine ? (
+                      <DelistButton tokenId={l.tokenId} />
+                    ) : canTrade ? (
+                      <BuyButton tokenId={l.tokenId} price={l.price} />
+                    ) : (
+                      <span className="text-white/30 font-mono text-xs">CLOSED</span>
+                    )}
+                  </div>
                 </div>
               </div>
             );
