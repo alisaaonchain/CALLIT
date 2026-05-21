@@ -7,6 +7,7 @@ import { MintModal } from "@/components/MintModal";
 import { NFTGallery } from "@/components/NFTGallery";
 import { Orderbook } from "@/components/Orderbook";
 import { useMatchData } from "@/hooks/useMatchData";
+import { Flag } from "@/components/Flag";
 import Link from "next/link";
 
 function Countdown({ kickoffUTC }: { kickoffUTC: number }) {
@@ -106,14 +107,8 @@ export default function MatchPage() {
         </div>
 
         <div className="flex items-center justify-between mb-8">
-          <div className="text-center flex-1">
-            <div className="text-4xl sm:text-5xl mb-2">
-              {match.homeTeam === "England" ? (
-                <span className="text-2xl sm:text-3xl font-bold text-white/70">ENG</span>
-              ) : (
-                match.homeFlagEmoji
-              )}
-            </div>
+          <div className="text-center flex-1 flex flex-col items-center">
+            <Flag team={match.homeTeam} size="lg" className="mb-2" />
             <div className="text-lg sm:text-2xl font-bold font-condensed tracking-wide">
               {match.homeTeam}
             </div>
@@ -128,14 +123,8 @@ export default function MatchPage() {
               </div>
             )}
           </div>
-          <div className="text-center flex-1">
-            <div className="text-4xl sm:text-5xl mb-2">
-              {match.awayTeam === "England" ? (
-                <span className="text-2xl sm:text-3xl font-bold text-white/70">ENG</span>
-              ) : (
-                match.awayFlagEmoji
-              )}
-            </div>
+          <div className="text-center flex-1 flex flex-col items-center">
+            <Flag team={match.awayTeam} size="lg" className="mb-2" />
             <div className="text-lg sm:text-2xl font-bold font-condensed tracking-wide">
               {match.awayTeam}
             </div>

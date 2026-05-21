@@ -25,6 +25,20 @@ export const metadata: Metadata = {
   title: "CALLIT — World Cup Conviction NFTs",
   description:
     "Mint prediction NFTs for FIFA World Cup 2026. Trade convictions. Claim the pool.",
+  icons: {
+    icon: "/favicon.svg",
+  },
+  openGraph: {
+    title: "CALLIT — World Cup Conviction NFTs",
+    description: "Mint prediction NFTs for FIFA World Cup 2026 on X Layer. Trade convictions. Winners split the pool.",
+    siteName: "CALLIT",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CALLIT — World Cup Conviction NFTs",
+    description: "Mint prediction NFTs for FIFA World Cup 2026 on X Layer.",
+  },
 };
 
 export default function RootLayout({

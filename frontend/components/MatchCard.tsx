@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Match, OUTCOME_LABELS } from "@/lib/matches";
 import { useEffect, useState } from "react";
 import { useMatchData } from "@/hooks/useMatchData";
+import { Flag } from "./Flag";
 
 function Countdown({ kickoffUTC }: { kickoffUTC: number }) {
   const [timeLeft, setTimeLeft] = useState("");
@@ -44,13 +45,7 @@ const STATE_STYLES: Record<string, { text: string; className: string }> = {
   RESOLVED: { text: "RESOLVED", className: "text-white/30" },
 };
 
-function TeamFlag({ team, emoji }: { team: string; emoji: string }) {
-  // England subdivision flag doesn't render on many platforms — use text fallback
-  if (team === "England") {
-    return <span className="text-xl font-bold text-white/70" title="England">ENG</span>;
-  }
-  return <span className="text-3xl">{emoji}</span>;
-}
+// TeamFlag now uses real flag images via Flag component
 
 export function MatchCard({ match }: { match: Match }) {
   const { pcts, totalPoolFormatted, stateLabel, isLoading } = useMatchData(match.contractMatchId);
@@ -82,7 +77,7 @@ export function MatchCard({ match }: { match: Match }) {
 
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <TeamFlag team={match.homeTeam} emoji={match.homeFlagEmoji} />
+            <Flag team={match.homeTeam} size="sm" />
             <span className="text-lg font-bold font-condensed tracking-wide">
               {match.homeTeam}
             </span>
@@ -92,7 +87,7 @@ export function MatchCard({ match }: { match: Match }) {
             <span className="text-lg font-bold font-condensed tracking-wide">
               {match.awayTeam}
             </span>
-            <TeamFlag team={match.awayTeam} emoji={match.awayFlagEmoji} />
+            <Flag team={match.awayTeam} size="sm" />
           </div>
         </div>
 
