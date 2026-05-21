@@ -104,7 +104,7 @@ DECODERS = {
 }
 
 
-BATCH_SIZE = 500  # Safe limit for X Layer RPC
+BATCH_SIZE = 100  # X Layer testnet RPC limit is ~100-200 blocks
 
 
 def poll_events(w3, conn):
