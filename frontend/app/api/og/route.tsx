@@ -29,10 +29,6 @@ export async function GET(req: NextRequest) {
   const call = oc === 1 ? "DRAW" : oc === 2 ? "AWAY WIN" : "HOME WIN";
 
   try {
-    const fontData = await fetch(
-      "https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff"
-    ).then((res) => res.arrayBuffer());
-
     return new ImageResponse(
       (
         <div
@@ -43,7 +39,6 @@ export async function GET(req: NextRequest) {
             flexDirection: "column",
             backgroundColor: "#0a0a0a",
             padding: "50px 60px",
-            fontFamily: "Inter",
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -99,18 +94,7 @@ export async function GET(req: NextRequest) {
           </div>
         </div>
       ),
-      {
-        width: 1200,
-        height: 630,
-        fonts: [
-          {
-            name: "Inter",
-            data: fontData,
-            style: "normal",
-            weight: 700,
-          },
-        ],
-      },
+      { width: 1200, height: 630 },
     );
   } catch (e: any) {
     return new Response(`Error: ${e?.message || "unknown"}`, { status: 500 });
