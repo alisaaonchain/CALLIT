@@ -112,13 +112,16 @@ def poll_events(w3, conn):
     current_block = w3.eth.block_number
 
     if last_block is None:
-        last_block = max(current_block - 100, 0)
+        # Look back ~2 hours of blocks (~1 block/sec on X Layer)
+        last_block = max(current_block - 7200, 0)
+        print(f"[poll] First run — scanning from block {last_block} to {current_block} ({current_block - last_block} blocks)")
 
     if current_block <= last_block:
         return []
 
     from_block = last_block + 1
-    to_block = min(from_block + 500, current_block)
+    # Larger batch to catch up faster
+    to_block = min(from_block + 2000, current_block)
 
     logs = w3.eth.get_logs({
         "fromBlock": from_block,
