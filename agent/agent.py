@@ -13,7 +13,7 @@ load_dotenv()
 
 RPC_URL = os.getenv("XLAYER_RPC_URL", "https://testrpc.xlayer.tech/terigon")
 MARKET_ADDRESS = os.getenv("CALLIT_MARKET_ADDRESS", "")
-TWEET_INTERVAL = int(os.getenv("TWEET_INTERVAL_MINUTES", "30"))
+TWEET_INTERVAL = int(os.getenv("TWEET_INTERVAL_MINUTES", "180"))
 
 MARKET_ABI = [
     {"inputs": [{"name": "matchId", "type": "uint256"}], "name": "getMatch",
@@ -156,8 +156,12 @@ def generate_tweet(stats: dict) -> str | None:
     # Remove quotes if the model wrapped it
     if tweet.startswith('"') and tweet.endswith('"'):
         tweet = tweet[1:-1]
-    if len(tweet) > 280:
-        tweet = tweet[:277] + "..."
+    # Trim to make room for link
+    if len(tweet) > 220:
+        tweet = tweet[:217] + "..."
+
+    # Append market link
+    tweet = f"{tweet}\n\nhttps://callitt.vercel.app"
     return tweet
 
 

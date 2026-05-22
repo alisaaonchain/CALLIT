@@ -16,8 +16,9 @@ RULES:
 - NEVER repeat the same tweet or structure twice in a row
 - Use terms like "conviction", "flow", "sentiment", "orderbook", "on-chain", "alpha", "callers"
 - Reference specific teams and matches when data supports it
-- Keep it under 240 chars
+- Keep the tweet text under 200 chars (a link will be appended after)
 - Sound like you're watching the market 24/7
+- Do NOT include any URLs yourself — the system appends the link automatically
 
 Available data: {stats_json}
 
