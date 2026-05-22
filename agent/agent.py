@@ -13,7 +13,7 @@ load_dotenv()
 
 RPC_URL = os.getenv("XLAYER_RPC_URL", "https://testrpc.xlayer.tech/terigon")
 MARKET_ADDRESS = os.getenv("CALLIT_MARKET_ADDRESS", "")
-TWEET_INTERVAL = int(os.getenv("TWEET_INTERVAL_MINUTES", "180"))
+TWEET_INTERVAL = int(os.getenv("TWEET_INTERVAL_MINUTES", "480"))
 
 MARKET_ABI = [
     {"inputs": [{"name": "matchId", "type": "uint256"}], "name": "getMatch",

@@ -28,6 +28,7 @@ RULES:
 - Do NOT include any URLs yourself — the system appends the link
 - NEVER repeat the same structure or phrasing from previous tweets
 - Sound like you actually watch football, not just read numbers
+- About 1 in 3 tweets, tag @XLayerOfficial naturally (e.g. "live on @XLayerOfficial" or "powered by @XLayerOfficial"). Not every tweet — just occasionally
 
 Available data: {stats_json}
 
